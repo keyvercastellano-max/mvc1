@@ -85,7 +85,6 @@
                                 <th>Usuario</th>
                                 <th>Correo</th>
                                 <th>Fecha Registro</th>
-                                <th>Estado</th>
                                 <th>Acción</th>
                             </tr>
                         </thead>
@@ -96,13 +95,6 @@
                                     <td><strong><?= htmlspecialchars($user['username']) ?></strong></td>
                                     <td><?= htmlspecialchars($user['email']) ?></td>
                                     <td><?= htmlspecialchars($user['created_at']) ?></td>
-                                    <td>
-                                        <?php if ($currentUser && $currentUser['id'] == $user['id']): ?>
-                                            <span class="badge-online">En línea</span>
-                                        <?php else: ?>
-                                            <span class="badge-offline">Inactivo</span>
-                                        <?php endif; ?>
-                                    </td>
                                     <td>
                                         <form action="index.php" method="POST">
                                             <input type="hidden" name="action" value="delete">
