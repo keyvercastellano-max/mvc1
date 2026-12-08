@@ -1,58 +1,94 @@
 <?php
 
-class TodoModel {
-    public function __construct() {
+class UserModel {
+    private $file;
 
+    public function __construct() {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
-        if (!isset($_SESSION['todos'])) {
-            $_SESSION['todos'] = [];
+        $this->file = __DIR__ . '/users.json';
+        if (!file_exists($this->file)) {
+            file_put_contents($this->file, json_encode([]));
         }
     }
 
-    public function getTodos() {
-        return $_SESSION['todos'];
+    // Cuentas Registradas
+    public function getUsers() {
+        return json_decode(file_get_contents($this->file), true) ?? [];
     }
 
-    public function addTodo($text) {
-        $text = trim($text);
-        if ($text === '') return;
+    private function saveUsers($users) {
+        file_put_contents($this->file, json_encode(array_values($users), JSON_PRETTY_PRINT));
+    }
 
-        $todos = $_SESSION['todos'];
-        $id = count($todos) > 0 ? end($todos)['id'] + 1 : 1;
+    // nueva cuenta
+    public function register($username, $email, $password) {
+        $username = trim($username);
+        $email = trim($email);
 
-        $_SESSION['todos'][] = [
+        if ($username === '' || $email === '' || $password === '') {
+            return ['ok' => false, 'msg' => 'Todos los campos son obligatorios.'];
+        }
+
+        $users = $this->getUsers();
+
+        // verificar
+        foreach ($users as $user) {
+            if (strtolower($user['email']) === strtolower($email)) {
+                return ['ok' => false, 'msg' => 'Este correo ya está registrado.'];
+            }
+        }
+
+        $id = count($users) > 0 ? end($users)['id'] + 1 : 1;
+
+        $users[] = [
             'id' => $id,
-            'text' => $text,
-            'complete' => false
+            'username' => $username,
+            'email' => $email,
+            'password' => password_hash($password, PASSWORD_DEFAULT), // Contraseña encriptada
+            'created_at' => date('d/m/Y H:i')
         ];
+
+        $this->saveUsers($users);
+        return ['ok' => true, 'msg' => 'Cuenta registrada con éxito. ¡Ya puedes iniciar sesión!'];
     }
 
-    public function editTodo($id, $updatedText) {
-        $updatedText = trim($updatedText);
-        if ($updatedText === '') return;
+    // validacion
+    public function login($email, $password) {
+        $users = $this->getUsers();
 
-        foreach ($_SESSION['todos'] as &$todo) {
-            if ($todo['id'] == $id) {
-                $todo['text'] = $updatedText;
-                break;
+        foreach ($users as $user) {
+            if (strtolower($user['email']) === strtolower(trim($email))) {
+                if (password_verify($password, $user['password'])) {
+                    $_SESSION['logged_user'] = [
+                        'id' => $user['id'],
+                        'username' => $user['username'],
+                        'email' => $user['email']
+                    ];
+                    return ['ok' => true, 'msg' => 'Bienvenido, ' . $user['username']];
+                }
             }
         }
+
+        return ['ok' => false, 'msg' => 'Correo o contraseña incorrectos.'];
     }
 
-    public function deleteTodo($id) {
-        $_SESSION['todos'] = array_values(array_filter($_SESSION['todos'], function($todo) use ($id) {
-            return $todo['id'] != $id;
-        }));
+    // cerrar sesión
+    public function logout() {
+        unset($_SESSION['logged_user']);
     }
 
-    public function toggleTodo($id) {
-        foreach ($_SESSION['todos'] as &$todo) {
-            if ($todo['id'] == $id) {
-                $todo['complete'] = !$todo['complete'];
-                break;
-            }
+    public function getCurrentUser() {
+        return $_SESSION['logged_user'] ?? null;
+    }
+
+    public function deleteUser($id) {
+        $users = array_filter($this->getUsers(), fn($u) => $u['id'] != $id);
+        $this->saveUsers($users);
+
+        if (isset($_SESSION['logged_user']) && $_SESSION['logged_user']['id'] == $id) {
+            $this->logout();
         }
     }
 }

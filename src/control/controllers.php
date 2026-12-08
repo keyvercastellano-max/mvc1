@@ -1,6 +1,6 @@
 <?php
 
-class TodoController {
+class UserController {
     private $model;
 
     public function __construct($model) {
@@ -8,32 +8,51 @@ class TodoController {
     }
 
     public function handleRequest() {
-        // Si se envió un formulario mediante POST
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $action = $_POST['action'] ?? '';
+            $result = null;
 
             switch ($action) {
-                case 'add':
-                    $this->model->addTodo($_POST['todo'] ?? '');
+                case 'register':
+                    $result = $this->model->register(
+                        $_POST['username'] ?? '',
+                        $_POST['email'] ?? '',
+                        $_POST['password'] ?? ''
+                    );
                     break;
-                case 'edit':
-                    $this->model->editTodo($_POST['id'] ?? 0, $_POST['text'] ?? '');
+
+                case 'login':
+                    $result = $this->model->login(
+                        $_POST['email'] ?? '',
+                        $_POST['password'] ?? ''
+                    );
                     break;
+
+                case 'logout':
+                    $this->model->logout();
+                    $result = ['ok' => true, 'msg' => 'Sesión cerrada correctamente.'];
+                    break;
+
                 case 'delete':
-                    $this->model->deleteTodo($_POST['id'] ?? 0);
-                    break;
-                case 'toggle':
-                    $this->model->toggleTodo($_POST['id'] ?? 0);
+                    $this->model->deleteUser($_POST['id'] ?? 0);
+                    $result = ['ok' => true, 'msg' => 'Cuenta eliminada del registro.'];
                     break;
             }
 
-            // Redirige a index.php para evitar reenvíos al refrescar
+            if ($result) {
+                $_SESSION['flash'] = $result;
+            }
+
             header('Location: index.php');
             exit;
         }
 
-        // Obtiene las tareas actuales y carga la vista
-        $todos = $this->model->getTodos();
+        // Datos preparados para la vista
+        $users = $this->model->getUsers();
+        $currentUser = $this->model->getCurrentUser();
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
         require __DIR__ . '/../view/views.php';
     }
 }
