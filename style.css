@@ -1,88 +1,178 @@
 *,
 *::before,
 *::after {
-    box-sizing: border-box
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-html {
-    font-family: sans-serif;
-    font-size: 1rem;
-    color: #444;
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5; /* Fondo gris suave para resaltar la tarjeta */
+    color: #1e293b;
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1rem;
+    min-height: 100vh;
 }
 
 #root {
-    max-width: 450px;
-    margin: 2rem auto;
-    padding: 0 1rem;
+    width: 100%;
+    max-width: 560px;
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    height: fit-content;
 }
 
-form {
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.add-form {
     display: flex;
+    gap: 0.75rem;
     margin-bottom: 2rem;
 }
 
-[type="text"], button {
-    display: inline-block;
-    -webkit-appearance: none;
-    padding: .5rem 1rem;
+.add-form input[type="text"] {
+    flex: 1;
+    padding: 0.75rem 1rem;
     font-size: 1rem;
-    border: 2px solid #ccc;
-    border-radius: 4px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.add-form input[type="text"]:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
 button {
     cursor: pointer;
-    background: #007bff;
-    color: white;
-    border: 2px solid #007bff;
-    margin: 0 .5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.65rem 1.2rem;
+    border: none;
+    border-radius: 10px;
+    background-color: #3b82f6;
+    color: #ffffff;
+    transition: all 0.2s ease;
 }
 
-[type="text"] {
-    width: 100%;
+button:hover {
+    background-color: #2563eb;
+    transform: translateY(-1px);
 }
 
-[type="text"]:active, [type="text"]:focus {
-    outline: 0;
-    border: 2px solid #007bff;
+button:active {
+    transform: translateY(0);
 }
 
-[type="checkbox"] {
-    margin-right: 1rem;
-    font-size: 2rem;
+ul.todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
 }
 
-h1 {
-    color: #222;
-}
-
-ul {
-    padding: 0;
+ul.todo-list p {
+    text-align: center;
+    color: #64748b;
+    padding: 2rem 0;
+    font-style: italic;
 }
 
 li {
     display: flex;
     align-items: center;
-    padding: 1rem;
-    margin-bottom: 1rem;
-    background: #f4f4f4;
-    border-radius: 4px;
+    gap: 0.5rem;
+    padding: 0.6rem 0.85rem;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-li span {
-    display: inline-block;
-    padding: .5rem;
-    width: 250px;
-    border-radius: 4px;
-    border: 2px solid transparent;
+li:hover {
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
-li span:hover {
-    background: rgba(179, 215, 255, 0.52);
+.inline-form {
+    display: flex;
+    align-items: center;
+    margin: 0;
 }
 
-li span:focus {
-    outline: 0;
-    border: 2px solid #007bff;
-    background: rgba(179, 207, 255, 0.52)
+.edit-form {
+    flex: 1;
+    gap: 0.5rem;
+}
+
+button.check-btn {
+    background: transparent;
+    border: none;
+    padding: 0.2rem;
+    font-size: 1.35rem;
+    line-height: 1;
+    box-shadow: none;
+}
+
+button.check-btn:hover {
+    background: transparent;
+    transform: scale(1.15);
+}
+
+.edit-input {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    font-size: 1rem;
+    color: #334155;
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.edit-input:hover {
+    background-color: #f1f5f9;
+}
+
+.edit-input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #3b82f6;
+}
+
+.edit-input.completed {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.edit-form button {
+    background-color: #10b981;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.85rem;
+}
+
+.edit-form button:hover {
+    background-color: #059669;
+}
+
+button.delete {
+    background-color: #ef4444;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.85rem;
+}
+
+button.delete:hover {
+    background-color: #dc2626;
 }
