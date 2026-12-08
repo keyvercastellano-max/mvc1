@@ -3,7 +3,7 @@
         "id": 1,
         "username": "AdminMVC",
         "email": "admin@correo.com",
-        "password": "$2y$10$wT2/k3s7H2r8M5n9L1p4OeX9Z8Y7W6V5U4T3S2R1Q0P9O8N7M6L5K",
-        "created_at": "08/12/2026 00:00"
+        "password": "$2y$10$wT2\/k3s7H2r8M5n9L1p4OeX9Z8Y7W6V5U4T3S2R1Q0P9O8N7M6L5K",
+        "created_at": "08\/12\/2026 00:00"
     }
 ]
