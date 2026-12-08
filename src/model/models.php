@@ -13,7 +13,7 @@ class UserModel {
         }
     }
 
-    // Cuentas Registradas
+    // cuentas registradas
     public function getUsers() {
         return json_decode(file_get_contents($this->file), true) ?? [];
     }
@@ -46,12 +46,12 @@ class UserModel {
             'id' => $id,
             'username' => $username,
             'email' => $email,
-            'password' => password_hash($password, PASSWORD_DEFAULT), // Contraseña encriptada
+            'password' => password_hash($password, PASSWORD_DEFAULT),
             'created_at' => date('d/m/Y H:i')
         ];
 
         $this->saveUsers($users);
-        return ['ok' => true, 'msg' => 'Cuenta registrada con éxito. ¡Ya puedes iniciar sesión!'];
+        return ['ok' => true, 'msg' => 'Registrado Correctamente.'];
     }
 
     // validacion
@@ -71,7 +71,7 @@ class UserModel {
             }
         }
 
-        return ['ok' => false, 'msg' => 'Correo o contraseña incorrectos.'];
+        return ['ok' => false, 'msg' => 'Correo o Contraseña incorrectos.'];
     }
 
     // cerrar sesión

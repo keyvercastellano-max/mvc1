@@ -1,56 +1,122 @@
-<!-- src/view/views.php -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo App - MVC en PHP</title>
-    <!-- El ?v=2 obliga al navegador a descargar el style.css nuevo -->
-    <link rel="stylesheet" href="style.css?v=2">
+    <title>Trabajo MVC</title>
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-    <div id="root">
-        <h1>Ejemplo de MVC</h1>
+    <div class="container">
+        <h1>Login MVC</h1>
 
-        <form action="index.php" method="POST" class="add-form">
-            <input type="hidden" name="action" value="add">
-            <input type="text" name="todo" placeholder="Escribe Algo:" required>
-            <button type="submit">Subir</button>
-        </form>
+        <?php if ($flash): ?>
+            <div class="alert <?= $flash['ok'] ? 'success' : 'error' ?>">
+                <?= htmlspecialchars($flash['msg']) ?>
+            </div>
+        <?php endif; ?>
 
-        <ul class="todo-list">
-            <?php if (empty($todos)): ?>
-                <p>Aún nada :P, ¡agrega algo!</p>
+        <?php if ($currentUser): ?>
+            <div class="card session-banner">
+                <div>
+                    <strong>Sesión iniciada como:</strong> <?= htmlspecialchars($currentUser['username']) ?>
+                    <span class="badge-online">● Conectado</span>
+                    <div class="user-email">
+                        <?= htmlspecialchars($currentUser['email']) ?>
+                    </div>
+                </div>
+                <form action="index.php" method="POST">
+                    <input type="hidden" name="action" value="logout">
+                    <button type="submit" class="btn-logout">Cerrar Sesión</button>
+                </form>
+            </div>
+        <?php else: ?>
+            <div class="auth-grid">
+
+                <div class="card">
+                    <h2>Iniciar Sesión</h2>
+                    <form action="index.php" method="POST">
+                        <input type="hidden" name="action" value="login">
+                        <div class="form-group">
+                            <label>Correo Electrónico</label>
+                            <input type="email" name="email" placeholder="usuario@correo.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" name="password" placeholder="••••••••">
+                        </div>
+                        <button type="submit">Entrar</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>Crear Cuenta</h2>
+                    <form action="index.php" method="POST">
+                        <input type="hidden" name="action" value="register">
+                        <div class="form-group">
+                            <label>Nombre de Usuario</label>
+                            <input type="text" name="username" placeholder="Ej. Key123">
+                        </div>
+                        <div class="form-group">
+                            <label>Gmail</label>
+                            <input type="email" name="email" placeholder="Ej. keyver@correo.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" name="password" placeholder="contraseña: ">
+                        </div>
+                        <button type="submit" class="btn-register">Registrar</button>
+                    </form>
+                </div>
+            </div>
+        <?php endif; ?>
+
+        <div class="card">
+            <h2>Cuentas Registradas (<?= count($users) ?>)</h2>
+            
+            <?php if (empty($users)): ?>
+                <p class="empty-msg"></p>
             <?php else: ?>
-                <?php foreach ($todos as $todo): ?>
-                    <li>
-                        <form action="index.php" method="POST" class="inline-form">
-                            <input type="hidden" name="action" value="toggle">
-                            <input type="hidden" name="id" value="<?= $todo['id'] ?>">
-                            <button type="submit" class="check-btn"><?= $todo['complete'] ? '☑️' : '⬜' ?></button>
-                        </form>
-
-                        <form action="index.php" method="POST" class="inline-form edit-form">
-                            <input type="hidden" name="action" value="edit">
-                            <input type="hidden" name="id" value="<?= $todo['id'] ?>">
-                            <input 
-                                type="text" 
-                                name="text" 
-                                class="edit-input <?= $todo['complete'] ? 'completed' : '' ?>"
-                                value="<?= htmlspecialchars($todo['text']) ?>"
-                            >
-                            <button type="submit">Guardar</button>
-                        </form>
-
-                        <form action="index.php" method="POST" class="inline-form">
-                            <input type="hidden" name="action" value="delete">
-                            <input type="hidden" name="id" value="<?= $todo['id'] ?>">
-                            <button type="submit" class="delete">Borrar</button>
-                        </form>
-                    </li>
-                <?php endforeach; ?>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Correo</th>
+                                <th>Fecha Registro</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($users as $user): ?>
+                                <tr>
+                                    <td>#<?= $user['id'] ?></td>
+                                    <td><strong><?= htmlspecialchars($user['username']) ?></strong></td>
+                                    <td><?= htmlspecialchars($user['email']) ?></td>
+                                    <td><?= htmlspecialchars($user['created_at']) ?></td>
+                                    <td>
+                                        <?php if ($currentUser && $currentUser['id'] == $user['id']): ?>
+                                            <span class="badge-online">En línea</span>
+                                        <?php else: ?>
+                                            <span class="badge-offline">Inactivo</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <form action="index.php" method="POST">
+                                            <input type="hidden" name="action" value="delete">
+                                            <input type="hidden" name="id" value="<?= $user['id'] ?>">
+                                            <button type="submit" class="btn-delete">Borrar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
             <?php endif; ?>
-        </ul>
+        </div>
     </div>
 </body>
 </html>
