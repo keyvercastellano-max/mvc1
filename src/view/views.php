@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trabajo MVC</title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
     <div class="container">
-        <h1>Login MVC</h1>
+        <h1>Registro MVC</h1>
 
         <?php if ($flash): ?>
             <div class="alert <?= $flash['ok'] ? 'success' : 'error' ?>">
@@ -16,66 +16,31 @@
             </div>
         <?php endif; ?>
 
-        <?php if ($currentUser): ?>
-            <div class="card session-banner">
-                <div>
-                    <strong>Sesión iniciada como:</strong> <?= htmlspecialchars($currentUser['username']) ?>
-                    <span class="badge-online">● Conectado</span>
-                    <div class="user-email">
-                        <?= htmlspecialchars($currentUser['email']) ?>
-                    </div>
+        <div class="card">
+            <h2>Crear Cuenta</h2>
+            <form action="index.php" method="POST">
+                <input type="hidden" name="action" value="register">
+                <div class="form-group">
+                    <label>Nombre de Usuario</label>
+                    <input type="text" name="username" placeholder="Ej. Key123">
                 </div>
-                <form action="index.php" method="POST">
-                    <input type="hidden" name="action" value="logout">
-                    <button type="submit" class="btn-logout">Cerrar Sesión</button>
-                </form>
-            </div>
-        <?php else: ?>
-            <div class="auth-grid">
-
-                <div class="card">
-                    <h2>Iniciar Sesión</h2>
-                    <form action="index.php" method="POST">
-                        <input type="hidden" name="action" value="login">
-                        <div class="form-group">
-                            <label>Correo Electrónico</label>
-                            <input type="email" name="email" placeholder="usuario@correo.com">
-                        </div>
-                        <div class="form-group">
-                            <label>Contraseña</label>
-                            <input type="password" name="password" placeholder="••••••••">
-                        </div>
-                        <button type="submit">Entrar</button>
-                    </form>
+                <div class="form-group">
+                    <label>Gmail</label>
+                    <input type="email" name="email" placeholder="Ej. keyver@correo.com">
                 </div>
-
-                <div class="card">
-                    <h2>Crear Cuenta</h2>
-                    <form action="index.php" method="POST">
-                        <input type="hidden" name="action" value="register">
-                        <div class="form-group">
-                            <label>Nombre de Usuario</label>
-                            <input type="text" name="username" placeholder="Ej. Key123">
-                        </div>
-                        <div class="form-group">
-                            <label>Gmail</label>
-                            <input type="email" name="email" placeholder="Ej. keyver@correo.com">
-                        </div>
-                        <div class="form-group">
-                            <label>Contraseña</label>
-                            <input type="password" name="password" placeholder="contraseña: ">
-                        </div>
-                        <button type="submit" class="btn-register">Registrar</button>
-                    </form>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" name="password" placeholder="contraseña: ">
                 </div>
-            </div>
-        <?php endif; ?>
+                <button type="submit" class="btn-register">Registrar</button>
+            </form>
+        </div>
 
         <div class="card">
             <h2>Cuentas Registradas (<?= count($users) ?>)</h2>
             
             <?php if (empty($users)): ?>
-                <p class="empty-msg"></p>
+                <p class="empty-msg">Aún no hay cuentas registradas.</p>
             <?php else: ?>
                 <div class="table-wrapper">
                     <table>

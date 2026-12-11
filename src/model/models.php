@@ -51,44 +51,11 @@ class UserModel {
         ];
 
         $this->saveUsers($users);
-        return ['ok' => true, 'msg' => 'Registrado Correctamente.'];
-    }
-
-    // validacion
-    public function login($email, $password) {
-        $users = $this->getUsers();
-
-        foreach ($users as $user) {
-            if (strtolower($user['email']) === strtolower(trim($email))) {
-                if (password_verify($password, $user['password'])) {
-                    $_SESSION['logged_user'] = [
-                        'id' => $user['id'],
-                        'username' => $user['username'],
-                        'email' => $user['email']
-                    ];
-                    return ['ok' => true, 'msg' => 'Bienvenido, ' . $user['username']];
-                }
-            }
-        }
-
-        return ['ok' => false, 'msg' => 'Correo o Contraseña incorrectos.'];
-    }
-
-    // cerrar sesión
-    public function logout() {
-        unset($_SESSION['logged_user']);
-    }
-
-    public function getCurrentUser() {
-        return $_SESSION['logged_user'] ?? null;
+        return ['ok' => true, 'msg' => 'Guardado'];
     }
 
     public function deleteUser($id) {
         $users = array_filter($this->getUsers(), fn($u) => $u['id'] != $id);
         $this->saveUsers($users);
-
-        if (isset($_SESSION['logged_user']) && $_SESSION['logged_user']['id'] == $id) {
-            $this->logout();
-        }
     }
 }

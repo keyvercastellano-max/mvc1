@@ -21,18 +21,6 @@ class UserController {
                     );
                     break;
 
-                case 'login':
-                    $result = $this->model->login(
-                        $_POST['email'] ?? '',
-                        $_POST['password'] ?? ''
-                    );
-                    break;
-
-                case 'logout':
-                    $this->model->logout();
-                    $result = ['ok' => true, 'msg' => 'Sesión cerrada correctamente.'];
-                    break;
-
                 case 'delete':
                     $this->model->deleteUser($_POST['id'] ?? 0);
                     $result = ['ok' => true, 'msg' => 'Cuenta eliminada del registro.'];
@@ -47,9 +35,7 @@ class UserController {
             exit;
         }
 
-        // Datos preparados para la vista
         $users = $this->model->getUsers();
-        $currentUser = $this->model->getCurrentUser();
         $flash = $_SESSION['flash'] ?? null;
         unset($_SESSION['flash']);
 
